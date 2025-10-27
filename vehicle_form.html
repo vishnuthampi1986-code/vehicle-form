@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miles Automobiles – Vehicle Data Form</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 p-4">
+  <div class="max-w-md mx-auto bg-white p-5 rounded-2xl shadow-lg">
+    <h1 class="text-2xl font-bold text-center mb-5 text-blue-700">Vehicle Data Collection Form</h1>
+
+    <form id="vehicleForm" class="space-y-3">
+      <input type="date" name="date" class="w-full border p-2 rounded" required>
+      <input type="time" name="time" class="w-full border p-2 rounded" required>
+      <input type="text" name="vehicleNumber" placeholder="Vehicle Number" class="w-full border p-2 rounded" required>
+      <input type="text" name="staffName" placeholder="Staff Name" class="w-full border p-2 rounded" required>
+
+      <select name="driveType" class="w-full border p-2 rounded">
+        <option value="">Drive Type (Optional)</option>
+        <option>Pick Up</option>
+        <option>Drop Off</option>
+      </select>
+
+      <input type="text" name="location" placeholder="Location" class="w-full border p-2 rounded" required>
+      <input type="number" name="currentMileage" placeholder="Current Mileage (KM)" class="w-full border p-2 rounded">
+      <input type="text" name="tireSizeFront" placeholder="Tire Size Front" class="w-full border p-2 rounded">
+      <input type="text" name="tireSizeRear" placeholder="Tire Size Rear" class="w-full border p-2 rounded">
+
+      <select name="vehiclePhotos" class="w-full border p-2 rounded" required>
+        <option value="">Vehicle Photos Taken?</option>
+        <option>Yes</option>
+        <option>No</option>
+      </select>
+
+      <select id="customerComments" name="customerComments" class="w-full border p-2 rounded" required>
+        <option value="">Customer Comments?</option>
+        <option>Yes</option>
+        <option>No</option>
+      </select>
+
+      <textarea id="commentDetails" name="customerCommentDetails"
+        placeholder="Customer Comment Details"
+        class="w-full border p-2 rounded hidden"></textarea>
+
+      <button type="submit" class="bg-blue-600 text-white w-full py-2 rounded-lg font-semibold hover:bg-blue-700">
+        Submit
+      </button>
+
+      <p id="status" class="text-center mt-3 font-semibold"></p>
+    </form>
+  </div>
+
+<script>
+document.getElementById('customerComments').addEventListener('change', function() {
+  document.getElementById('commentDetails').classList.toggle('hidden', this.value !== 'Yes');
+});
+
+document.getElementById('vehicleForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const formData = Object.fromEntries(new FormData(e.target).entries());
+  const status = document.getElementById('status');
+  status.textContent = "⏳ Submitting...";
+  try {
+    await fetch("https://script.google.com/macros/s/AKfycbwoe2us_SOqxHskfy61ks8NEKDkR9aE-eEu4p7aOONGK1DsZY8vWj0mXATiv6Af9dUz/exec", {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify(formData)
+    });
+    status.textContent = "✅ Data submitted successfully!";
+    status.classList.add("text-green-600");
+    e.target.reset();
+    document.getElementById('commentDetails').classList.add('hidden');
+  } catch (err) {
+    status.textContent = "❌ Error submitting data.";
+    status.classList.add("text-red-600");
+  }
+});
+</script>
+</body>
+</html>
